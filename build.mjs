@@ -295,12 +295,25 @@ const MACROS = {
   },
 };
 
+/**
+ * Expands {%name args%} macros. A macro can sit inside the arguments of another,
+ * for example a count in a figure caption: each pass expands the innermost
+ * macros, so the outer one expands on the next pass.
+ */
 function expandMacros(text, where) {
-  return text.replace(/\{%\s*([a-z-]+)(?:\s+([^%]*?))?\s*%\}/g, (_m, name, args = '') => {
-    const fn = MACROS[name];
-    if (!fn) throw new Error(`${where}: unknown macro ${name}`);
-    return fn(args);
-  });
+  const pattern = /\{%\s*([a-z-]+)(?:\s+([^%]*?))?\s*%\}/g;
+  let out = text;
+  for (let pass = 0; pass < 5; pass++) {
+    const next = out.replace(pattern, (_m, name, args = '') => {
+      const fn = MACROS[name];
+      if (!fn) throw new Error(`${where}: unknown macro ${name}`);
+      return fn(args);
+    });
+    if (next === out) break;
+    out = next;
+  }
+  if (/\{%|%\}/.test(out)) throw new Error(`${where}: a macro was not expanded`);
+  return out;
 }
 
 // ---------------------------------------------------------------- pages

@@ -58,6 +58,7 @@ for (const file of pages) {
       }
     } else if (!/\ssrc="/.test(attrs) || m[2].trim()) report(file, 'inline script');
   }
+  if (/\{%|%\}/.test(html)) report(file, 'macro text that was not expanded');
   if (/<style[\s>]/.test(html)) report(file, 'style element');
   if (/\sstyle="/.test(html)) report(file, 'style attribute');
   if (/\son[a-z]+="/i.test(html)) report(file, 'event handler attribute');
