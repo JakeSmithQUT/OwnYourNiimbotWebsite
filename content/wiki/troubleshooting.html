@@ -4,13 +4,13 @@ description: Fix common problems with OwnYourNiimbot and NIIMBOT printers: the p
 section: Reference
 order: 2
 ---
-<p class="lead">Find the problem or the message, then do the steps. If the problem stays, <a href="{%repo%}/issues" rel="noopener">open an issue on GitHub</a> with the printer model, the firmware version and the communication log from the <strong>Printer</strong> page.</p>
+<p class="lead">If a problem continues after these steps, <a href="{%repo%}/issues" rel="noopener">open an issue on GitHub</a> with the printer model, the firmware version and the communication log from the <strong>Printer</strong> page.</p>
 
 <h2>Install and start</h2>
 <h3>Windows says "Windows protected your PC"</h3>
-<p>The app is not code signed. Click <strong>More info</strong>, then <strong>Run anyway</strong>. See <a href="/wiki/install-windows/">Install on Windows</a>.</p>
+<p>The app is not code signed. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
 <h3>macOS says that the app cannot be opened or is damaged</h3>
-<p>Right-click the app and click <strong>Open</strong>. On macOS 15 and later, use <strong>System Settings</strong>, <strong>Privacy &amp; Security</strong>, <strong>Open Anyway</strong>. If macOS says that the app is damaged, run <code>xattr -dr com.apple.quarantine /Applications/OwnYourNiimbot.app</code> in Terminal. See <a href="/wiki/install-macos/">Install on macOS</a>.</p>
+<p>Right-click the app and click <strong>Open</strong>. On macOS 15 and later, use <strong>System Settings</strong>, <strong>Privacy &amp; Security</strong>, <strong>Open Anyway</strong>. If macOS says that the app is damaged, run <code>xattr -dr com.apple.quarantine /Applications/OwnYourNiimbot.app</code> in Terminal. <a href="/wiki/install-macos/">Install on macOS</a> has the full steps.</p>
 <h3>The Linux AppImage does not start</h3>
 <p>Make the file executable with <code>chmod +x</code>. If it reports that FUSE is missing, install <code>libfuse2</code> (<code>libfuse2t64</code> on Ubuntu 24.04 and later). Start it from a terminal to see the error message, and add the message to an issue.</p>
 
@@ -33,7 +33,7 @@ order: 2
 
 <h2>Label size and position</h2>
 <h3>The label size is wrong or unknown</h3>
-<p>Select the size in the <strong>NIIMBOT roll</strong> list or enter the width and height, then click <strong>Save W × H mm for this roll</strong>. See <a href="/wiki/label-size-detection/">Label size detection</a>.</p>
+<p>Select the size in the <strong>NIIMBOT roll</strong> list or enter the width and height, then click <strong>Save W × H mm for this roll</strong>.</p>
 <h3>Labels print in the wrong position or across two labels</h3>
 <ul>
 <li>Make sure that the <strong>Label type</strong> matches the roll: gap (die-cut), black mark or continuous.</li>
@@ -41,7 +41,7 @@ order: 2
 <li>Check that the label size matches the roll. The print dialog shows a warning if it does not.</li>
 </ul>
 <h3>Part of the label does not print</h3>
-<p>The print head is narrower than the label. The editor shades the parts that do not print. Click <strong>Fit into the print area</strong> in the right panel. See <a href="/wiki/print-area/">Print area</a>.</p>
+<p>The print head is narrower than the label. The editor shades the parts that do not print. Click <strong>Fit into the print area</strong> in the right panel.</p>
 <h3>The print is upside down</h3>
 <p>Open <strong>Advanced</strong> in the print dialog and select <strong>Turn the print 180°</strong>, or select <strong>Turn every print 180°</strong> in <strong>Settings</strong>.</p>
 
@@ -53,9 +53,9 @@ order: 2
 <li>Use a bolder font or thicker lines.</li>
 </ul>
 <h3>A photo prints as a black or grey area</h3>
-<p>Select the image and set <strong>Black and white</strong> to <strong>Dither (photos)</strong>. Change the brightness and the contrast, and check the result in the print preview. See <a href="/wiki/images-and-photos/">Images and photos</a>.</p>
+<p>Select the image and set <strong>Black and white</strong> to <strong>Dither (photos)</strong>. Change the brightness and the contrast, and check the result in the print preview.</p>
 <h3>A scanner cannot read the barcode</h3>
-<p>Make the barcode larger, leave a blank margin around it, and increase the print density. On narrow rolls, use a Data Matrix code. See <a href="/wiki/barcodes-and-qr-codes/">Barcodes and 2D codes</a>.</p>
+<p>Make the barcode larger, leave a blank margin around it, and increase the print density. On narrow rolls, a Data Matrix code is easier to fit.</p>
 
 <h2>Printer messages</h2>
 <div class="table-wrap"><table>
@@ -74,7 +74,7 @@ order: 2
 </table></div>
 
 <h2>Unknown model ID</h2>
-<p>The Printer page can show that the printer reported a model ID that is not in the list. Then select the nearest model in <strong>Settings</strong> and try each command set in the print dialog. Open an issue with the model ID so that the model can be added.</p>
+<p>If the Printer page shows a model ID that is not in the list, select the nearest model in <strong>Settings</strong> and try each command set in the print dialog. Open an issue with the model ID so that the model can be added.</p>
 
 <h2>AI assistant cannot connect</h2>
 <ul>

@@ -28,7 +28,7 @@ export const WIKI_SECTIONS = ['Install and set up', 'Design labels', 'Data and b
  */
 export const DOWNLOADS = [
   { id: 'windows-x64', os: 'windows', title: 'Windows installer', arch: 'x64', pattern: /^OwnYourNiimbot-[0-9.]+-windows-x64-setup\.exe$/, required: true, note: 'Windows 10 and 11 on Intel and AMD processors. Installs for your user and updates itself.' },
-  { id: 'windows-arm64', os: 'windows', title: 'Windows installer', arch: 'Arm64', pattern: /^OwnYourNiimbot-[0-9.]+-windows-arm64-setup\.exe$/, note: 'Windows 11 on Arm, for example Snapdragon laptops.' },
+  { id: 'windows-arm64', os: 'windows', title: 'Windows installer', arch: 'Arm64', pattern: /^OwnYourNiimbot-[0-9.]+-windows-arm64-setup\.exe$/, note: 'Windows 11 on Arm, such as Snapdragon laptops.' },
   { id: 'windows-portable', os: 'windows', title: 'Windows portable', arch: 'x64', pattern: /^OwnYourNiimbot-[0-9.]+-windows-x64-portable\.exe$/, note: 'Runs without installation. Shows a link when a new version is available.' },
   { id: 'macos-arm64', os: 'macos', title: 'macOS disk image', arch: 'Apple silicon', pattern: /^OwnYourNiimbot-[0-9.]+-macos-arm64\.dmg$/, required: true, note: 'Macs with an M-series chip.' },
   { id: 'macos-x64', os: 'macos', title: 'macOS disk image', arch: 'Intel', pattern: /^OwnYourNiimbot-[0-9.]+-macos-x64\.dmg$/, note: 'Macs with an Intel processor.' },

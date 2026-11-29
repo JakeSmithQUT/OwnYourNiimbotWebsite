@@ -5,12 +5,12 @@ description: Print one NIIMBOT label for each row of an Excel, CSV or TSV file w
 section: Data and batch printing
 order: 1
 ---
-<p class="lead">Print one label for each row of a spreadsheet, for example name badges, asset tags or server labels. The app reads .xlsx, .csv and .tsv files, and tables that you copy from Excel or Google Sheets.</p>
+<p class="lead">Print a label for each row of a spreadsheet, such as a list of names for badges or a list of assets. The app opens .xlsx, .csv and .tsv files, and tables copied from Excel or Google Sheets.</p>
 
 {%figure data | The Data page with a table of names, departments, rooms and asset numbers, and a field button for each column.%}
 
 <h2>Prepare the data</h2>
-<p>The first row holds the column names. Each other row is one label. For example, <code>staff.csv</code>:</p>
+<p>The first row holds the column names. Each other row is one label. Here is <code>staff.csv</code>:</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Name</th><th>Room</th><th>Asset</th></tr></thead>
 <tbody>
@@ -24,7 +24,7 @@ order: 1
 <ol class="steps">
 <li>Click <strong>Data</strong> in the side bar.</li>
 <li>Click <strong>Open Excel or CSV file</strong> and select the file. Or copy the cells in Excel or Google Sheets and click <strong>Paste table</strong>.</li>
-<li>The page shows the rows and a field button for each column, for example <code>{{Name}}</code>. Click a field button to copy the field.</li>
+<li>The rows appear with a field button for each column, such as <code>{{Name}}</code>. Click a button to copy that field.</li>
 </ol>
 <p>Use <strong>Filter rows</strong> to find rows. The page shows the first 1,000 rows, but the app prints all of them. <strong>Clear data</strong> removes the loaded data.</p>
 
@@ -32,9 +32,9 @@ order: 1
 <ol class="steps">
 <li>In the design view, select a text, barcode or QR code element.</li>
 <li>In the right panel, select a column in <strong>Insert a data field</strong>. The field shows as <code>{{Name}}</code>.</li>
-<li>Mix fields with normal text, for example <code>Room {{Room}}</code>. Put <code>{{Asset}}</code> in a barcode to encode the asset number.</li>
+<li>Fields can sit inside normal text, as in <code>Room {{Room}}</code>. Put <code>{{Asset}}</code> in a barcode to encode the asset number.</li>
 </ol>
-<p>Field names match the column names without regard to upper and lower case. See <a href="/wiki/data-fields/">Data fields</a> for the built-in fields such as the date and the label number.</p>
+<p>Field names ignore upper and lower case. There are also <a href="/wiki/data-fields/">built-in fields</a> for the date, the time and the label number.</p>
 
 <h2>Print the rows</h2>
 <ol class="steps">

@@ -73,6 +73,7 @@ Write `{%name arguments%}` in a page. Data fields of the app, such as `{{Name}}`
 | `{%dl windows-x64%}`, `{%file …%}`, `{%size …%}`, `{%sha …%}` | URL, file name, size and SHA-256 of a download. The ids are in `src/site.mjs` |
 | `{%download-cards%}`, `{%hero-download%}` | Download sections |
 | `{%printers-table%}`, `{%printers-other%}`, `{%printer-count%}`, `{%printer-links%}` | Printer data |
+| `{%template-count%}`, `{%symbol-count%}`, `{%animal-count%}` | Counts read from the app README at the release tag |
 | `{%rolls B21%}` | Table of the rolls for a printer series |
 | `{%figure name \| alt text \| caption \| options%}` | A screenshot from `assets/img/name.webp`. Options: `eager`, `narrow`, `medium` |
 | `{%icon name%}` | An icon from `src/icons.mjs` |

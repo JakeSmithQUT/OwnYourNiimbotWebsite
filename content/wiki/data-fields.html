@@ -4,10 +4,10 @@ description: Reference for OwnYourNiimbot data fields: spreadsheet columns, the 
 section: Data and batch printing
 order: 2
 ---
-<p class="lead">A data field is a name in double braces, for example <code>{{Name}}</code>. When the label prints, the app replaces the field with a value. Fields work in text, barcodes, QR codes and table cells.</p>
+<p class="lead">A data field is a name in double braces, like <code>{{Name}}</code>. When the label prints, the field is replaced with a value. Fields work in text, barcodes, QR codes and table cells.</p>
 
 <h2>Spreadsheet columns</h2>
-<p>A field with the name of a column gets the value of that column for each row. The name does not depend on upper and lower case, so <code>{{name}}</code> and <code>{{Name}}</code> are the same. Load the data on the <strong>Data</strong> page. See <a href="/wiki/batch-printing/">Batch printing</a>.</p>
+<p>A field with the name of a column gets the value of that column for each row. The name does not depend on upper and lower case, so <code>{{name}}</code> and <code>{{Name}}</code> are the same. Load the data on the <strong>Data</strong> page, as described in <a href="/wiki/batch-printing/">Batch printing</a>.</p>
 <p>When data is loaded and a field has no matching column, the field prints as an empty value. When no data is loaded, the field prints as it is written.</p>
 
 <h2>Built-in fields</h2>
@@ -22,7 +22,7 @@ order: 2
 <tr><td><code>{{date:FORMAT}}</code></td><td>The date in your own format</td><td><code>{{date:D MMM YYYY}}</code> gives 22 Nov 2026</td></tr>
 </tbody>
 </table></div>
-<p>A column with the same name as a built-in field takes priority. For example, a column called <code>Date</code> replaces <code>{{date}}</code>.</p>
+<p>A column with the same name as a built-in field takes priority, so a column called <code>Date</code> replaces <code>{{date}}</code>.</p>
 
 <h2>Date format letters</h2>
 <p>Use these letters in <code>{{date:FORMAT}}</code> and in the date format of a Date element:</p>
@@ -46,7 +46,7 @@ order: 2
 <tr><td><code>A</code></td><td>AM or PM</td><td>PM</td></tr>
 </tbody>
 </table></div>
-<p>Other characters print as they are, for example the <code>/</code>, <code>-</code>, <code>.</code> and spaces.</p>
+<p>Any other character, such as <code>/</code>, <code>-</code>, <code>.</code> or a space, prints as it is.</p>
 
 <h2>Examples</h2>
 <div class="table-wrap"><table>
@@ -58,4 +58,4 @@ order: 2
 <tr><td><code>https://example.com/asset/{{Asset}}</code> in a QR code</td><td>A link for each asset</td></tr>
 </tbody>
 </table></div>
-<p>For a best-before date that adds days, use a Date element and set <strong>Add days</strong>. See <a href="/wiki/text-dates-and-serial-numbers/#dates-and-times">Dates and times</a>.</p>
+<p>For a best-before date that adds days, use a <a href="/wiki/text-dates-and-serial-numbers/#dates-and-times">Date element</a> and set <strong>Add days</strong>.</p>

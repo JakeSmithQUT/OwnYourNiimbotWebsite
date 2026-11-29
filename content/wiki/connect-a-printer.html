@@ -4,7 +4,7 @@ description: Connect a NIIMBOT label printer to OwnYourNiimbot over Bluetooth or
 section: Install and set up
 order: 4
 ---
-<p class="lead">The app connects to the printer directly over Bluetooth or a USB cable. You do not pair the printer in the system settings and you do not install a driver.</p>
+<p class="lead">The app connects straight to the printer over Bluetooth or a USB cable. No driver and no pairing in the system settings are involved.</p>
 
 {%figure connect-dialog | The Connect a printer dialog with the Bluetooth and the USB cable or serial port options. | | medium%}
 
@@ -13,7 +13,7 @@ order: 4
 <li>Turn on the printer. If the NIIMBOT phone app is connected to it, close the phone app first. The printer accepts one connection at a time.</li>
 <li>Click <strong>Connect printer</strong> at the top of the window.</li>
 <li>Click <strong>Bluetooth</strong>. The app looks for printers nearby.</li>
-<li>Select the printer. Its name starts with the model, for example <code>D110-</code>.</li>
+<li>Select the printer. Its name starts with the model, such as <code>D110-</code>.</li>
 </ol>
 <p>The app connects and reads the printer details: the model, the firmware, the battery level and the loaded roll. The top bar shows the model and the battery level.</p>
 <p>If the printer is not in the list, click <strong>Show all Bluetooth devices</strong>. Make sure that the printer is on and that no phone is connected to it.</p>
@@ -24,7 +24,7 @@ order: 4
 <li>Click <strong>Connect printer</strong>, then <strong>USB cable or serial port</strong>.</li>
 <li>Select the serial port of the printer.</li>
 </ol>
-<p>Older models that pair as a Bluetooth serial port also show in this list. On Linux, your user must be in the <code>dialout</code> group. See <a href="/wiki/install-linux/#usb-cable">Install on Linux</a>.</p>
+<p>Older models that pair as a Bluetooth serial port also show in this list. On Linux, your user must be in the <code>dialout</code> group (<a href="/wiki/install-linux/#usb-cable">how to add it</a>).</p>
 
 <h2>Pairing requests</h2>
 <p>NIIMBOT printers do not need pairing. If a Bluetooth device asks to pair with the computer while the app looks for printers, the app shows the request and its PIN. Click <strong>Pair</strong> only if you expect the request.</p>
@@ -42,4 +42,4 @@ order: 4
 <li>"The printer service was not found": the selected device is not a NIIMBOT printer, or it uses a different command set.</li>
 <li>"The printer did not accept the data": disconnect the printer and connect it again.</li>
 </ul>
-<p>See <a href="/wiki/troubleshooting/">Troubleshooting</a> for more.</p>
+<p>Other problems are covered in <a href="/wiki/troubleshooting/">Troubleshooting</a>.</p>

@@ -69,6 +69,7 @@ async function loadRelease() {
     sha256,
     printersMd: await fetchText(raw('docs/supported-printers.md')),
     labels: JSON.parse(await fetchText(raw('src/printer/labels.json'))),
+    readme: await fetchText(raw('README.md')),
   };
   mkdirSync(CACHE, { recursive: true });
   writeFileSync(cacheFile, JSON.stringify(data, null, 1));
@@ -94,6 +95,17 @@ const download = (id) => {
   return d;
 };
 const sumsFile = release.assets.find((a) => a.name === 'SHA256SUMS.txt');
+
+/** Template and symbol counts from the app README at the release tag. The fallback values are from version 1.11.0. */
+function readmeCount(pattern, fallback, what) {
+  const m = pattern.exec(release.readme ?? '');
+  if (m) return Number(m[1].replace(/,/g, ''));
+  console.warn(`The app README has no ${what} count. Using ${fallback}.`);
+  return fallback;
+}
+const templateCount = readmeCount(/(\d[\d,]*) ready-made designs/, 532, 'template');
+const symbolCount = readmeCount(/tables and (\d[\d,]*) symbols/, 571, 'symbol');
+const animalCount = readmeCount(/(\d+) cute animals/, 126, 'cute animal');
 
 // ---------------------------------------------------------------- printer data
 
@@ -267,6 +279,9 @@ const MACROS = {
   'download-cards': () => downloadCards(),
   'hero-download': () => heroDownload(),
   'printer-count': () => String(printers.supported.length),
+  'template-count': () => String(templateCount),
+  'symbol-count': () => String(symbolCount),
+  'animal-count': () => String(animalCount),
   'other-count': () => String(printers.other.length),
   'printers-table': () => modelTable(printers.supported.map((p) => p.Model), { link: true }),
   'printers-other': () => otherTable(),
@@ -368,7 +383,21 @@ for (const p of PRINTER_PAGES) {
       return `<h3>${escapeHtml(title)}</h3>\n${table}`;
     })
     .join('\n');
-  const body = fill(printerTemplate.body).replace('[model-table]', modelTable(p.models)).replace('[roll-tables]', rollSections || '<p>The app has no roll list for this model. Select the label size in the design view, or enter the width and height.</p>');
+  // A short lead from the model data: the print width and resolution, and any model on the page that differs.
+  const others = p.models.slice(1);
+  const spec = (m) => `${printerByName.get(m)['Print width']} wide at ${printerByName.get(m).DPI} dpi`;
+  const andList = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0]);
+  // Models with a different print width or resolution from the first, grouped by spec.
+  const groups = new Map();
+  for (const m of others.filter((x) => spec(x) !== spec(p.models[0]))) groups.set(spec(m), [...(groups.get(spec(m)) ?? []), m]);
+  const lead = [
+    others.length ? `This page covers the ${andList(p.models)}.` : '',
+    `The ${p.name} prints up to ${spec(p.models[0])}.`,
+    ...[...groups].map(([sp, ms]) => `The ${andList(ms)} ${ms.length > 1 ? 'print' : 'prints'} up to ${sp}.`),
+  ]
+    .filter(Boolean)
+    .join(' ');
+  const body = fill(printerTemplate.body).replace('[lead]', escapeHtml(lead)).replace('[model-table]', modelTable(p.models)).replace('[roll-tables]', rollSections || '<p>The app has no roll list for this model. Select the label size in the design view, or enter the width and height.</p>');
   pages.push({
     file: join(ROOT, 'src', 'printer-page.html'),
     url: `/printers/${p.slug}/`,
@@ -438,8 +467,8 @@ const softwareLd = {
   codeRepository: SITE.repoUrl,
   screenshot: ['editor', 'templates', 'data'].map((n) => `${SITE.url}/assets/img/${n}.webp`),
   featureList: [
-    'Label editor with text, barcodes, QR codes, Data Matrix, PDF417, Aztec, images, shapes, tables and 571 symbols',
-    'Template library with 529 designs',
+    `Label editor with text, barcodes, QR codes, Data Matrix, PDF417, Aztec, images, shapes, tables and ${symbolCount} symbols`,
+    `Template library with ${templateCount} designs`,
     'Batch printing from Excel, CSV and TSV files',
     'Serial numbers and calculated dates',
     'Automatic label size detection',

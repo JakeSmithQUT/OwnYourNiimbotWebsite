@@ -15,7 +15,7 @@ order: 3
 <li>Type the value in <strong>Content</strong>.</li>
 <li>Drag a corner of the code to resize it.</li>
 </ol>
-<p>If the value is not valid for the type, the code shows "Invalid value". For example, EAN-13 accepts digits only.</p>
+<p>If the value is not valid for the type, the code shows "Invalid value". EAN-13 accepts digits only, so a letter makes it invalid.</p>
 </div>
 {%figure barcode-panel | The barcode settings: type, content, data field, the text under the bars and the text size. | | narrow%}
 </div>
@@ -54,8 +54,8 @@ order: 3
 <p>A QR code has an <strong>Error correction</strong> setting: L, M (default), Q or H. A higher level keeps the code readable when part of it is damaged, but makes the code denser.</p>
 
 <h2>Values from a spreadsheet</h2>
-<p>Select <strong>Insert a data field</strong> under <strong>Content</strong> to put a spreadsheet column in the code, for example <code>{{Asset}}</code>. Each label of a batch gets the value of its row. You can mix fields and text, for example <code>https://example.com/asset/{{Asset}}</code>. See <a href="/wiki/batch-printing/">Batch printing</a>.</p>
-<p>For numbers that count up, use <code>{{index}}</code> or <code>{{index:6}}</code>, which gives the label number with leading zeros, for example <code>ORD-{{index:6}}</code>. See <a href="/wiki/data-fields/">Data fields</a>.</p>
+<p>Use <strong>Insert a data field</strong> under <strong>Content</strong> to put a spreadsheet column such as <code>{{Asset}}</code> in the code. Each label in a <a href="/wiki/batch-printing/">batch</a> gets the value from its own row. Fields and text can be mixed: <code>https://example.com/asset/{{Asset}}</code> makes a link for each asset.</p>
+<p>For numbers that count up, use <code>{{index}}</code>. <code>ORD-{{index:6}}</code> pads the label number to six digits: ORD-000001, ORD-000002 and so on. The other built-in fields are listed in <a href="/wiki/data-fields/">Data fields</a>.</p>
 
 <h2>Print size and scanning</h2>
 <ul>

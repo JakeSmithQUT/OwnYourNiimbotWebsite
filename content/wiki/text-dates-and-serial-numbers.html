@@ -18,7 +18,7 @@ order: 2
 <tr><td>Alignment</td><td>Left, centre, right or justify</td></tr>
 <tr><td>Letter spacing</td><td>The space between letters</td></tr>
 <tr><td>White text on black</td><td>Prints the text white on a black background</td></tr>
-<tr><td>Insert a data field</td><td>Adds a spreadsheet column or a built-in value. See <a href="/wiki/data-fields/">Data fields</a></td></tr>
+<tr><td>Insert a data field</td><td>Adds a spreadsheet column or a <a href="/wiki/data-fields/">built-in value</a></td></tr>
 </tbody>
 </table></div>
 
@@ -31,7 +31,7 @@ order: 2
 <p>Click <strong>Date</strong> in the Insert panel. The element shows the date and time when the label prints.</p>
 <ul>
 <li><strong>Date format</strong>: DD/MM/YYYY, D MMM YYYY, YYYY-MM-DD, MM/DD/YYYY, DD.MM.YYYY, ddd D MMM, HH:mm, DD/MM/YYYY HH:mm or YYYY-MM-DD HH:mm:ss.</li>
-<li><strong>Add days</strong>: adds a number of days to the date. Use it for best-before, use-by or expiry dates. For example, 3 days on 22 November prints 25 November.</li>
+<li><strong>Add days</strong>: adds a number of days to the date. Use it for best-before, use-by or expiry dates. Set it to 3 and a label printed on 22 November shows 25 November.</li>
 </ul>
 <p>The format letters are listed on the <a href="/wiki/data-fields/#date-format-letters">Data fields</a> page.</p>
 
@@ -40,12 +40,12 @@ order: 2
 <div class="table-wrap"><table>
 <thead><tr><th>Setting</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td>Prefix</td><td>Text before the number, for example <code>A-</code></td></tr>
+<tr><td>Prefix</td><td>Text before the number, such as <code>A-</code></td></tr>
 <tr><td>Suffix</td><td>Text after the number</td></tr>
 <tr><td>Start</td><td>The number on the first label</td></tr>
 <tr><td>Step</td><td>The amount added for each label</td></tr>
-<tr><td>Digits</td><td>The minimum number of digits. The app adds leading zeros, for example 0007. From 1 to 12</td></tr>
+<tr><td>Digits</td><td>The minimum number of digits, from 1 to 12. Shorter numbers get leading zeros (0007)</td></tr>
 </tbody>
 </table></div>
-<p>The panel shows an example of the first three numbers, for example "A-0001, A-0002, A-0003".</p>
-<p>In the print dialog, <strong>Number of serial labels</strong> sets how many numbered labels to print. To put the label number in a text or a barcode, use the <code>{{index}}</code> field. See <a href="/wiki/data-fields/">Data fields</a>.</p>
+<p>Below the settings, an example line shows the first three numbers: "Example: A-0001, A-0002, A-0003".</p>
+<p>In the print dialog, <strong>Number of serial labels</strong> sets how many numbered labels to print. To put the label number in a text or a barcode, use the <a href="/wiki/data-fields/"><code>{{index}}</code> field</a>.</p>
