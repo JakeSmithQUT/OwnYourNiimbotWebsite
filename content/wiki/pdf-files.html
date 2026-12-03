@@ -1,0 +1,50 @@
+---
+title: PDF files
+description: Print a page of a PDF, such as a shipping label, on a NIIMBOT label with OwnYourNiimbot. Choose the page, crop it, and keep text and barcodes sharp.
+section: Design labels
+order: 4.5
+---
+<p class="lead">A PDF element puts a page of a PDF file on the label, for example a shipping label from an online shop or a courier. The app draws the page again at the printer resolution for each print, so text and barcodes stay sharp.</p>
+
+{%figure pdf | A 100 × 150 mm shipping label made from a PDF page, selected in the design view. The right panel shows the PDF file, the Crop and Replace PDF buttons, the scale and the Automatic black and white mode.%}
+
+<h2>Add a PDF page</h2>
+<ol class="steps">
+<li>Click <strong>PDF</strong> in the Insert panel.</li>
+<li>Select a PDF file.</li>
+<li>If the PDF has more than one page, click the page to add.</li>
+</ol>
+<p>A page that fits on the label keeps its size, so its barcodes print at the size they were made for. A larger page shrinks to fit the label. For a 4 × 6 inch shipping label, use a 100 × 150 mm label on a printer with a 104 mm print head, such as the B4 or K4.</p>
+<p>The app keeps a copy of the PDF in the label, so the label still opens if you move or delete the file.</p>
+
+<h2>Crop the page</h2>
+<p>Double-click the PDF element, or click <strong>Crop</strong> in the right panel. The element shows a blue frame:</p>
+<ul>
+<li>Drag the blue edges to crop.</li>
+<li>Drag the page to move it in the element.</li>
+<li>Hold <kbd>Ctrl</kbd> (<kbd>Cmd</kbd> on macOS) and drag to move the whole element. <kbd>Ctrl</kbd> with the arrow keys moves it too.</li>
+<li>Drag the round corners, or turn the mouse wheel, to resize the page.</li>
+<li><strong>Crop to content</strong> removes the white margins around the content of the page. <strong>Whole page</strong> shows all of it again.</li>
+</ul>
+<p>Press <kbd>Enter</kbd> or click <strong>Done</strong> to finish, or <kbd>Esc</kbd> to cancel. The crop is one undo step.</p>
+
+<h2>Change the page or the file</h2>
+<p>The right panel shows the page number with arrows for the previous and next page. <strong>Replace PDF…</strong>, also in the element menu when you right-click it, puts another PDF file in the same place. It asks for the page and keeps the crop, the scale and the position.</p>
+
+<h2>Scale</h2>
+<p>The scale compares the size of the page on the label with its size in the PDF. <strong>Set to 100%</strong> prints the page at its real size. Barcodes made for label printers are sharpest at 100%.</p>
+
+<h2>Black and white</h2>
+{%figure pdf-panel | The PDF settings in the right panel: file, Crop, Replace PDF, scale and the black and white mode.%}
+<div class="table-wrap"><table>
+<thead><tr><th>Setting</th><th>Use it for</th></tr></thead>
+<tbody>
+<tr><td>Automatic (text solid, areas shaded)</td><td>Most PDFs. Text, lines and barcodes of any colour print solid black, and large grey or coloured areas print as a pattern of dots. Text on a grey area stays sharp</td></tr>
+<tr><td>Threshold (logos, line art)</td><td>Black and white pages. Each pixel becomes black or white at the threshold</td></tr>
+<tr><td>Dither (photos), Dither, high contrast</td><td>Pages that are mostly photos</td></tr>
+</tbody>
+</table></div>
+<p>Brightness, contrast and invert work as they do for <a href="/wiki/images-and-photos/">images</a>.</p>
+
+<h2>PDF files from other people</h2>
+<p>The app opens PDF files of up to 8 MB. It does not open PDFs with a password, and it does not run scripts or load anything from the internet that a PDF links to. A label can have up to 50 PDF elements.</p>
