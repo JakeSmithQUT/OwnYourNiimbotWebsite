@@ -12,7 +12,7 @@ import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const DIST = fileURLToPath(new URL('./dist/', import.meta.url));
-const EXTERNAL_HOSTS = new Set(['github.com', 'docs.github.com', 'www.cloudflare.com', 'opensource.org', 'lucide.dev']);
+const EXTERNAL_HOSTS = new Set(['github.com', 'docs.github.com', 'www.cloudflare.com', 'opensource.org', 'lucide.dev', 'printers.niim.blue']);
 
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
 const files = walk(DIST);
